@@ -1,3 +1,6 @@
 fotos-orig/
 _src/flares-ver.jpg
 .vercel
+
+.vercel
+.env*
