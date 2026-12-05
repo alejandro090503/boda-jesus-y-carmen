@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/album", "destination": "https://panel-invitados.vercel.app/subir/boda-jesus-y-carmen", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(assets|img)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}
