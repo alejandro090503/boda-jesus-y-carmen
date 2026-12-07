@@ -82,9 +82,12 @@ section{position:relative;padding:50px 22px;isolation:isolate;overflow-x:clip}
 .borla::before{content:"";position:absolute;left:50%;top:30px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--oro3),var(--oro1))}
 .borla::after{content:"";position:absolute;left:50%;top:40px;width:20px;height:34px;margin-left:-10px;border-radius:2px 2px 8px 8px;background:repeating-linear-gradient(90deg,var(--oro1) 0 1px,var(--oro4) 1px 3px,var(--oro2) 3px 4px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 /* medallón ilustrado (Gemini): se activa solo si existe assets/medallon-olivo.webp */
-body.med-img .medallon{background:none;box-shadow:none;overflow:visible}
-body.med-img .medallon::before{inset:auto;left:-8%;top:-8%;width:116%;height:174%;border:0;border-radius:0;background:url(assets/medallon-olivo.webp) center top/100% auto no-repeat;z-index:-1;filter:drop-shadow(0 8px 12px rgba(30,30,20,.28))}
-body.med-img .medallon::after,body.med-img .medallon .borla{display:none}
+body.med-img .medallon{background:none;box-shadow:none;overflow:visible;z-index:5}
+body.med-img .medallon::before{inset:auto;left:-6%;top:-6%;width:112%;height:112%;border:0;border-radius:0;background:url(assets/medallon-olivo.webp) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 8px 12px rgba(30,30,20,.28))}
+body.med-img .medallon::after{display:none}
+body.med-img .medallon .borla{width:32px;height:124px;margin-left:-16px;top:calc(100% + 6px);background:url(assets/borla-oro.webp) center top/100% auto no-repeat;animation:borlaImg 3.8s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(30,20,10,.25))}
+body.med-img .medallon .borla::before,body.med-img .medallon .borla::after{display:none}
+@keyframes borlaImg{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes borla{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 
 /* ── Levitación ── */
@@ -334,19 +337,11 @@ body.listo .flot{opacity:1;pointer-events:auto}
 <div class="toile" aria-hidden="true"></div>
 
 <!-- ═════════ SOBRE (si existe assets/sobre.mp4 se usa el video de Flow) ═════════ -->
-<div id="sobre" data-lp-borde-top="none" data-lp-borde-bot="none" role="dialog" aria-label="Abrir invitación">
-  <canvas class="lp-seda seda-fondo" data-sombra="#2a0610" data-base="#5a1424" data-luz="#a4505c" aria-hidden="true"></canvas>
-  <video id="sobreVideo" muted playsinline preload="auto" poster=""></video>
-  <div class="env" id="env">
-    <div class="env-cuerpo"></div>
-    <div class="env-carta">J &amp; F</div>
-    <div class="env-frente"></div>
-    <div class="env-solapa"></div>
-    <button class="lacre" id="abrir" aria-label="Abrir invitación">J&amp;F</button>
-  </div>
+<div id="sobre" class="con-video" data-lp-borde-top="none" data-lp-borde-bot="none" role="dialog" aria-label="Abrir invitación">
+  <video id="sobreVideo" muted playsinline preload="auto" poster="assets/sobre-poster.jpg" src="assets/sobre.mp4"></video>
   <div class="sobre-txt">
     <div class="n">Jesús &amp; Carmen</div>
-    <div class="t" id="sobreTxt">Toca el sello para abrir</div>
+    <div class="t" id="sobreTxt">Toca para abrir</div>
   </div>
   <div class="lp-flare" data-x="72%" data-y="22%" data-s=".8"></div>
 </div>
@@ -681,8 +676,7 @@ $('#pBack').addEventListener('click',function(){au.currentTime=Math.max(0,au.cur
 $('#pFwd').addEventListener('click',function(){if(au.duration)au.currentTime=Math.min(au.duration-1,au.currentTime+10)});
 
 /* ── Sobre: video de Flow si existe, si no el sobre CSS ── */
-var sobre=$('#sobre'),vid=$('#sobreVideo'),conVideo=false,abierto=false;
-fetch('assets/sobre.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||'')){vid.poster='assets/sobre-poster.jpg';vid.src='assets/sobre.mp4';vid.load();conVideo=true;sobre.classList.add('con-video');$('#sobreTxt').textContent='Toca para abrir'}}).catch(function(){});
+var sobre=$('#sobre'),vid=$('#sobreVideo'),conVideo=true,abierto=false;
 function cerrarSobre(){sobre.classList.add('fuera');document.body.classList.remove('bloqueado');document.body.classList.add('listo');setTimeout(function(){sobre.remove()},1100);arrancaAuto()}
 function abrir(){if(abierto)return;abierto=true;var p=au.play();if(p&&p.catch)p.catch(function(){});
   if(conVideo){vid.muted=true;var q=vid.play();if(q&&q.catch)q.catch(function(){cerrarSobre()});vid.addEventListener('ended',cerrarSobre);setTimeout(cerrarSobre,9000)}
