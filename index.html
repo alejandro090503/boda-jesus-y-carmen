@@ -81,6 +81,10 @@ section{position:relative;padding:50px 22px;isolation:isolate;overflow-x:clip}
 .borla{position:absolute;left:50%;top:100%;width:2px;height:46px;margin-left:-1px;background:linear-gradient(var(--oro2),var(--oro4));transform-origin:top center;animation:borla 4.5s ease-in-out infinite}
 .borla::before{content:"";position:absolute;left:50%;top:30px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--oro3),var(--oro1))}
 .borla::after{content:"";position:absolute;left:50%;top:40px;width:20px;height:34px;margin-left:-10px;border-radius:2px 2px 8px 8px;background:repeating-linear-gradient(90deg,var(--oro1) 0 1px,var(--oro4) 1px 3px,var(--oro2) 3px 4px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+/* medallón ilustrado (Gemini): se activa solo si existe assets/medallon-olivo.webp */
+body.med-img .medallon{background:none;box-shadow:none;overflow:visible}
+body.med-img .medallon::before{inset:auto;left:-8%;top:-8%;width:116%;height:174%;border:0;border-radius:0;background:url(assets/medallon-olivo.webp) center top/100% auto no-repeat;z-index:-1;filter:drop-shadow(0 8px 12px rgba(30,30,20,.28))}
+body.med-img .medallon::after,body.med-img .medallon .borla{display:none}
 @keyframes borla{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 
 /* ── Levitación ── */
@@ -631,6 +635,8 @@ $$('.pieza').forEach(function(el){io.observe(el)});
   g.innerHTML=html;
 })();
 
+/* ── Medallón ilustrado si ya llegó ── */
+(function(){var i=new Image();i.onload=function(){document.body.classList.add('med-img')};i.src='assets/medallon-olivo.webp'})();
 /* ── Cuenta regresiva ── */
 function pad(n){return (n<10?'0':'')+n}
 function tic(){var t=Math.max(0,BODA-new Date()),s=Math.floor(t/1000);
