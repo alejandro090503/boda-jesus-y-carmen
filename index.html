@@ -19,7 +19,7 @@
 :root{
   --vino:#400a16; --vino2:#5a1424; --vino3:#6b1f2a;
   --olivo:#4e573b; --olivo2:#7a7a45;
-  --marfil:#f5f0e8; --papel:#fbf8f2; --toile:#d6d2ca;
+  --marfil:#f5f0e8; --papel:#fbf8f2; --toile:#c7c3ba;
   --tinta:#2b1a1c; --tinta2:#4a3a3c;
   --oro1:#7a5a2e; --oro2:#b8924a; --oro3:#f3dfa6; --oro4:#d2b06a; --oro5:#8e6a35;
   --foil:linear-gradient(100deg,var(--oro1) 0%,var(--oro2) 28%,var(--oro3) 50%,var(--oro2) 72%,var(--oro1) 100%);
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
 /* ── Fondo toile fijo (capa propia: iOS no soporta background-attachment:fixed) ── */
 .toile{position:fixed;inset:0;z-index:-10;background:var(--toile) url(assets/toile.jpg) center/cover no-repeat}
-.toile::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,rgba(214,210,202,0) 40%,rgba(120,112,104,.22) 100%)}
+.toile::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,rgba(199,195,186,0) 40%,rgba(120,112,104,.22) 100%)}
 
 .wrap{max-width:480px;margin:0 auto;position:relative}
 section{position:relative;padding:50px 22px;isolation:isolate;overflow-x:clip}
@@ -107,6 +107,8 @@ body.med-img .medallon::after,body.med-img .medallon .borla{display:none}
 #sobre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1}
 #sobre.con-video video{display:block}
 #sobre.con-video .env{display:none}
+#sobre.con-video .sobre-txt{position:absolute;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));margin:0;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#sobre.con-video .sobre-txt .n{display:none}
 .env{position:relative;width:min(82vw,340px);aspect-ratio:1.45;z-index:2;perspective:900px;margin-top:-4vh}
 .env-cuerpo{position:absolute;inset:0;background:linear-gradient(160deg,#6b1f2a,#4a0e1a);border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .env-carta{position:absolute;left:6%;right:6%;top:8%;bottom:8%;background:#fbf8f2 url(assets/papel.jpg) center/cover;transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .5s;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--vino);font-size:1.3rem;letter-spacing:.2em}
@@ -126,7 +128,7 @@ body.med-img .medallon::after,body.med-img .medallon .borla{display:none}
 .hero-foto{position:absolute;inset:-6% 0 0 0;z-index:-3;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.45) 78%,transparent 97%);mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.45) 78%,transparent 97%)}
 .hero-drift{position:absolute;inset:-8%;background:url(img/portada.jpg) center 30%/cover;animation:drift 20s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-3%,2%)}}
-.hero-velo{position:absolute;inset:0;z-index:-2;background:linear-gradient(to bottom,rgba(20,10,12,.35) 0%,rgba(20,10,12,0) 22%,rgba(214,210,202,0) 48%,rgba(214,210,202,.55) 70%,rgba(214,210,202,.9) 86%,rgba(214,210,202,0) 100%)}
+.hero-velo{position:absolute;inset:0;z-index:-2;background:linear-gradient(to bottom,rgba(20,10,12,.35) 0%,rgba(20,10,12,0) 22%,rgba(199,195,186,0) 48%,rgba(199,195,186,.55) 70%,rgba(199,195,186,.9) 86%,rgba(199,195,186,0) 100%)}
 .hero-brillo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .hero-brillo b{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(243,223,166,.35),rgba(243,223,166,0) 70%);mix-blend-mode:screen;animation:respira 28s ease-in-out infinite}
 @keyframes respira{0%,100%{opacity:.25;transform:translate(0,0)}50%{opacity:.55;transform:translate(6%,-4%)}}
@@ -233,6 +235,26 @@ body.med-img .medallon::after,body.med-img .medallon .borla{display:none}
 .paso.on .info .h{color:var(--oro3)}
 .paso .info p{font-family:var(--serif);font-size:1.08rem;font-weight:500;line-height:1.25;margin-top:4px;color:var(--marfil)}
 
+/* Itinerario: estela de luz del kit (Kiara) en oro */
+.itin .linea{background:rgba(210,176,106,.26)}
+.itin .linea b{width:1.25px;margin-left:-.125px;background:#f3dfa6;opacity:.92}
+.itin .cola{position:absolute;left:50%;top:0;height:0;border-radius:6px;opacity:0;transition:opacity .3s}
+.itin .c1{width:6px;margin-left:-3px;background:linear-gradient(rgba(240,190,90,0),rgba(240,190,90,.2))}
+.itin .c2{width:2.6px;margin-left:-1.3px;background:linear-gradient(rgba(255,226,160,0),rgba(255,226,160,.46))}
+.itin .c3{width:1.5px;margin-left:-.75px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.98))}
+.kit-head{position:absolute;left:50%;top:0;width:0;height:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.kit-head.is-on{opacity:1}
+.kit-head b{position:absolute;left:-74px;top:-74px;width:148px;height:148px;background:url(assets/flare.webp) center/contain no-repeat;animation:kitLatido 3.4s ease-in-out infinite}
+@keyframes kitLatido{0%,100%{opacity:.82;transform:scale(.92) rotate(90deg)}50%{opacity:1;transform:scale(1.06) rotate(90deg)}}
+.paso .pt{position:relative;transition:box-shadow .55s ease,background .55s ease}
+.paso.on .pt{background:radial-gradient(circle at 38% 32%,#fff 0 28%,#fbeac2 52%,#d2b06a 100%);box-shadow:0 0 0 3px #400a16,0 0 0 4px rgba(255,244,214,.95),0 0 12px 3px rgba(243,223,166,.75),0 0 28px 7px rgba(210,150,60,.34)}
+.paso .pt::before{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;background:url(assets/flare-mini.webp) center/contain no-repeat;opacity:0;pointer-events:none}
+.paso.on .pt::before{animation:kitChispa 1.15s cubic-bezier(.2,.7,.2,1) 1}
+@keyframes kitChispa{0%{opacity:0;transform:scale(.25) rotate(-24deg)}28%{opacity:1;transform:scale(1.08) rotate(0)}100%{opacity:0;transform:scale(.55) rotate(18deg)}}
+.paso .info .h{font-weight:500;color:#F7E7CE;transition:color .6s ease,text-shadow .6s ease}
+.paso .info .h em{font-weight:500;color:#e8c98a}
+.paso.on .info .h{color:#FFFDF8;text-shadow:0 0 14px rgba(243,223,166,.55),0 1px 10px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.kit-head,.itin .cola{display:none}}
 /* ═════════ GALERÍA · carrusel 3D ═════════ */
 #galeria{padding:60px 0 40px;overflow:hidden}
 .c3d{position:relative;height:420px;perspective:1100px;margin-top:20px;touch-action:pan-y;cursor:grab}
@@ -240,7 +262,7 @@ body.med-img .medallon::after,body.med-img .medallon .borla{display:none}
 .c3d-item{position:absolute;inset:0;transform-style:preserve-3d}
 .c3d-item .f{position:absolute;inset:0;background:center/cover;border:5px solid #fbf8f2;box-shadow:0 8px 20px rgba(30,15,15,.3)}
 .c3d-item .r{position:absolute;left:0;right:0;top:100%;height:60%;margin-top:6px;background:center bottom/cover;transform:scaleY(-1);opacity:.35}
-.c3d-item .r::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(214,210,202,.2),var(--toile) 70%)}
+.c3d-item .r::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(199,195,186,.2),var(--toile) 70%)}
 .c3d-item:nth-child(odd) .f,.c3d-item:nth-child(odd) .r{filter:grayscale(1)}
 .c3d-hint{text-align:center;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta2);margin-top:-10px}
 .lb{position:fixed;inset:0;z-index:9500;background:rgba(30,8,14,.94);display:none;align-items:center;justify-content:center;padding:20px}
@@ -468,7 +490,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   <div class="seda-capa" data-lp-borde-top="none" data-lp-borde-bot="none"><canvas class="lp-seda" data-sombra="#2a0610" data-base="#4f1220" data-luz="#8f3b48"></canvas></div>
   <div class="kicker">Itinerario</div>
   <div class="itin" id="itin">
-    <div class="linea"><b id="itinB"></b><i class="punta" id="itinP"></i></div>
+    <div class="linea"><b id="itinB"></b><i class="cola c1"></i><i class="cola c2"></i><i class="cola c3"></i><i class="kit-head" id="itinP" aria-hidden="true"><b></b></i></div>
     <div class="paso"><img class="ico" src="assets/ico-iglesia.png" alt=""><i class="pt"></i><div class="info"><div class="h">4:30 <em>pm</em></div><p>Ceremonia Religiosa</p></div></div>
     <div class="paso"><img class="ico" src="assets/ico-arco.png" alt=""><i class="pt"></i><div class="info"><div class="h">6:00 <em>pm</em></div><p>Recepción</p></div></div>
     <div class="paso"><img class="ico" src="assets/ico-anillos.png" alt=""><i class="pt"></i><div class="info"><div class="h">6:15 <em>pm</em></div><p>Ceremonia Civil</p></div></div>
@@ -597,7 +619,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
 <div class="lb" id="lb"><button aria-label="Cerrar">×</button><img id="lbImg" alt=""></div>
 
 <script>
-window.LP_CONFIG={flareMini:'assets/flare-mini.webp',seda:{sombra:'#2a0610',base:'#5a1424',luz:'#a4505c'},borde:'#d6d2ca',fundido:220,niebla:'214,210,202'};
+window.LP_CONFIG={flareMini:'assets/flare-mini.webp',seda:{sombra:'#2a0610',base:'#5a1424',luz:'#a4505c'},borde:'#c7c3ba',fundido:220,niebla:'199,195,186'};
 </script>
 <script src="luz/luz-premium.js" defer></script>
 <script>
@@ -660,7 +682,7 @@ $('#pFwd').addEventListener('click',function(){if(au.duration)au.currentTime=Mat
 
 /* ── Sobre: video de Flow si existe, si no el sobre CSS ── */
 var sobre=$('#sobre'),vid=$('#sobreVideo'),conVideo=false,abierto=false;
-fetch('assets/sobre.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||'')){vid.src='assets/sobre.mp4';vid.load();conVideo=true;sobre.classList.add('con-video');$('#sobreTxt').textContent='Toca para abrir'}}).catch(function(){});
+fetch('assets/sobre.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||'')){vid.poster='assets/sobre-poster.jpg';vid.src='assets/sobre.mp4';vid.load();conVideo=true;sobre.classList.add('con-video');$('#sobreTxt').textContent='Toca para abrir'}}).catch(function(){});
 function cerrarSobre(){sobre.classList.add('fuera');document.body.classList.remove('bloqueado');document.body.classList.add('listo');setTimeout(function(){sobre.remove()},1100);arrancaAuto()}
 function abrir(){if(abierto)return;abierto=true;var p=au.play();if(p&&p.catch)p.catch(function(){});
   if(conVideo){vid.muted=true;var q=vid.play();if(q&&q.catch)q.catch(function(){cerrarSobre()});vid.addEventListener('ended',cerrarSobre);setTimeout(cerrarSobre,9000)}
@@ -680,13 +702,20 @@ sobre.addEventListener('click',abrir);
       cx.fillStyle=g;cx.beginPath();cx.arc(x,y,p.r*4,0,6.283);cx.fill()})}
   if(!RM)requestAnimationFrame(fr)})();
 
-/* ── Itinerario con luz guiada por el scroll ── */
-(function(){var it=$('#itin'),b=$('#itinB'),pt=$('#itinP'),pasos=$$('.paso',it),cur=0;
-  function upd(){var r=it.getBoundingClientRect(),vh=innerHeight,obj=Math.min(1,Math.max(0,(vh*.62-r.top)/r.height));
-    cur+=(obj-cur)*.12;b.style.transform='scaleY('+cur.toFixed(4)+')';pt.style.transform='translateY('+(cur*(r.height-20)).toFixed(1)+'px)';
-    pasos.forEach(function(p){var pr=(p.offsetTop+p.offsetHeight/2)/it.offsetHeight;p.classList.toggle('on',cur>=pr-.02)});
-    requestAnimationFrame(upd)}
-  requestAnimationFrame(upd)})();
+/* ── Itinerario: estela de luz del kit (Kiara) guiada por el scroll ── */
+(function(){var it=$('#itin'),ln=$('.linea',it),b=$('#itinB'),hd=$('#itinP'),cs=$$('.cola',it),pasos=$$('.paso',it),LS=[118,74,34],meta=0,p=0,last=0,raf=0;
+  if(RM){b.style.transform='scaleY(1)';pasos.forEach(function(x){x.classList.add('on')});return}
+  function calc(){var r=it.getBoundingClientRect(),vh=innerHeight;meta=Math.min(1,Math.max(0,(vh*.78-r.top)/(r.height+vh*.2)))}
+  function pinta(vel){var H=ln.offsetHeight,d=p*H;
+    b.style.transform='scaleY('+p.toFixed(4)+')';
+    cs.forEach(function(c,i){var l=Math.min(d,LS[i]);c.style.height=l+'px';c.style.transform='translateY('+(d-l).toFixed(1)+'px)';c.style.opacity=p>.002?1:0});
+    hd.style.transform='translate3d(0,'+d.toFixed(2)+'px,0) scale('+(.8+Math.min(.42,Math.abs(vel)*7)).toFixed(3)+')';
+    hd.classList.toggle('is-on',p>.003);
+    pasos.forEach(function(x){var h=(x.offsetTop+x.offsetHeight/2-ln.offsetTop)/H;x.classList.toggle('on',p>=h-.006&&p>.001)})}
+  function loop(now){raf=0;var dt=last?Math.min((now-last)/1000,.05):.016;last=now;var dv=meta-p;p+=dv*(1-Math.exp(-dt/.17));
+    var q=Math.abs(meta-p)<.0005;if(q)p=meta;pinta(q?0:dv);if(!q)raf=requestAnimationFrame(loop);else last=0}
+  function kick(){calc();if(!raf)raf=requestAnimationFrame(loop)}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick()})();
 
 /* ── Galería · carrusel 3D ── */
 (function(){var fotos=[];for(var i=1;i<=12;i++)fotos.push('img/g'+i+'.jpg');
