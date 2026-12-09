@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/portada.jpg">
+<link rel="preload" as="image" href="img/portada.jpg?v=2">
 <link rel="stylesheet" href="luz/luz-premium.css">
 <style>
 :root{
@@ -129,7 +129,7 @@ body.med-img .medallon .borla::before,body.med-img .medallon .borla::after{displ
 /* ═════════ PORTADA ═════════ */
 #portada{height:100svh;min-height:600px;padding:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .hero-foto{position:absolute;inset:-6% 0 0 0;z-index:-3;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.45) 78%,transparent 97%);mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.45) 78%,transparent 97%)}
-.hero-drift{position:absolute;inset:-8%;background:url(img/portada.jpg) center 40%/cover;animation:drift 20s ease-in-out infinite alternate}
+.hero-drift{position:absolute;inset:-8%;background:url(img/portada.jpg?v=2) center 40%/cover;animation:drift 20s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-3%,2%)}}
 .hero-velo{position:absolute;inset:0;z-index:-2;background:linear-gradient(to bottom,rgba(20,10,12,.35) 0%,rgba(20,10,12,0) 22%,rgba(199,195,186,0) 48%,rgba(199,195,186,.55) 70%,rgba(199,195,186,.9) 86%,rgba(199,195,186,0) 100%)}
 .hero-brillo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -336,9 +336,9 @@ body.listo .flot{opacity:1;pointer-events:auto}
 <body class="bloqueado">
 <div class="toile" aria-hidden="true"></div>
 
-<!-- ═════════ SOBRE (si existe assets/sobre.mp4 se usa el video de Flow) ═════════ -->
+<!-- ═════════ SOBRE (si existe assets/sobre.mp4?v=2 se usa el video de Flow) ═════════ -->
 <div id="sobre" class="con-video" data-lp-borde-top="none" data-lp-borde-bot="none" role="dialog" aria-label="Abrir invitación">
-  <video id="sobreVideo" muted playsinline preload="auto" poster="assets/sobre-poster.jpg" src="assets/sobre.mp4"></video>
+  <video id="sobreVideo" muted playsinline preload="auto" poster="assets/sobre-poster.jpg?v=2" src="assets/sobre.mp4?v=2"></video>
   <div class="sobre-txt">
     <div class="n">Jesús &amp; Faride</div>
     <div class="t" id="sobreTxt">Toca para abrir</div>
